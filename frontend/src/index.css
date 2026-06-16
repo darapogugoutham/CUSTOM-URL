@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  @apply transition-colors;
+}
+
+body {
+  @apply bg-white text-gray-900 font-sans;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+.card {
+  @apply bg-white rounded-2xl border border-gray-200 shadow-sm;
+}
+
+.btn-primary {
+  @apply px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-xl font-semibold transition-all shadow-lg;
+}
+
+.glass {
+  @apply bg-white/80 backdrop-blur-md border border-gray-200 rounded-lg;
+}
+
+/* Aurora & Particle Animations */
+@keyframes particleRise {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.4;
+  }
+  90% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(var(--drift));
+    opacity: 0;
+  }
+}
+
+/* Floating Label Animations */
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    font-size: 1rem;
+  }
+  to {
+    transform: translateY(-22px);
+    font-size: 0.75rem;
+  }
+}
+
+.floating-label-input {
+  position: relative;
+}
+
+.floating-label-input label {
+  position: absolute;
+  left: 12px;
+  top: 18px;
+  background: white;
+  padding: 0 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111827;
+  cursor: text;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.floating-label-input input:focus ~ label,
+.floating-label-input input:not(:placeholder-shown) ~ label {
+  animation: floatUp 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  color: #FF5A1F;
+}
+
+/* Button Shine Effect */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-shine:hover::after {
+  left: 150%;
+}
+
+/* Logo Ring Pulse */
+@keyframes ringPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.logo-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #FF5A1F, #DC2626);
+  opacity: 0;
+  animation: ringPulse 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  z-index: -1;
+}
+
+/* Glass Card Rotation */
+@keyframes cardRotate1 {
+  0%, 100% { transform: rotateY(-5deg) rotateX(2deg); }
+  50% { transform: rotateY(5deg) rotateX(-2deg); }
+}
+
+@keyframes cardRotate2 {
+  0%, 100% { transform: rotateY(5deg) rotateX(-3deg); }
+  50% { transform: rotateY(-5deg) rotateX(3deg); }
+}
+
+@keyframes cardRotate3 {
+  0%, 100% { transform: rotateY(-3deg) rotateX(4deg); }
+  50% { transform: rotateY(3deg) rotateX(-4deg); }
+}
+
+.glass-card-1 {
+  animation: cardRotate1 8s ease-in-out infinite;
+}
+
+.glass-card-2 {
+  animation: cardRotate2 10s ease-in-out infinite;
+}
+
+.glass-card-3 {
+  animation: cardRotate3 12s ease-in-out infinite;
+}
+
+/* Password Strength Transition */
+.strength-bar {
+    @apply h-1 rounded-full transition-all duration-300;
+}
+
+.strength-weak {
+  @apply bg-red-500 w-1/4;
+}
+
+.strength-fair {
+  @apply bg-yellow-500 w-1/2;
+}
+
+.strength-good {
+  @apply bg-blue-500 w-3/4;
+}
+
+.strength-strong {
+  @apply bg-green-500 w-full;
+}
+
+/* Button Lift & Glow */
+.btn-lift {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(255, 90, 31, 0.3);
+}
+
+/* Input Focus Glow */
+.input-focus {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input-focus:focus {
+  border-color: #FF5A1F;
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.1);
+}
+
+/* Logo Bob Float */
+@keyframes logoBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.logo-bob {
+  animation: logoBob 3.5s ease-in-out infinite;
+}
+
+
