@@ -67,6 +67,7 @@ class Settings:
     
     # CORS
     CORS_ORIGINS = parse_cors_origins()
+    CORS_ORIGIN_REGEX = os.getenv("CORS_ORIGIN_REGEX", r"https://.*\.vercel\.app")
     
     # Rate Limiting
     RATE_LIMIT_REQUESTS = 100

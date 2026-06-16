@@ -1,6 +1,12 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+const LOCAL_API_URL = 'http://localhost:8000'
+const PRODUCTION_API_URL = 'https://custom-url.onrender.com'
+
+export const API_BASE_URL = import.meta.env.VITE_API_URL
+  || (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? LOCAL_API_URL
+    : PRODUCTION_API_URL)
 
 const api = axios.create({
   baseURL: API_BASE_URL,

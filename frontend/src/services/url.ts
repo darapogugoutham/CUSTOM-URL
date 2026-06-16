@@ -1,6 +1,7 @@
 import api from './api'
+import { API_BASE_URL } from './api'
 
-export const SHORT_URL_BASE = import.meta.env.VITE_SHORT_URL_BASE || 'http://localhost:8000'
+export const SHORT_URL_BASE = import.meta.env.VITE_SHORT_URL_BASE || API_BASE_URL
 
 export const formatShortURL = (shortCode?: string | null) => {
   return shortCode ? `${SHORT_URL_BASE}/${shortCode}` : SHORT_URL_BASE
