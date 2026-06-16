@@ -253,18 +253,65 @@ Once backend is running:
 
 ## Deployment
 
-### Docker Production Build
-```bash
-docker-compose -f docker-compose.yml up -d
+### Frontend: Vercel
+
+Deploy the React/Vite app from the `frontend` folder.
+
+1. Import this GitHub repo in Vercel.
+2. Set **Root Directory** to `frontend`.
+3. Use the Vite defaults:
+   - Build Command: `npm run build`
+   - Output Directory: `dist`
+4. Add environment variables:
+
+```env
+VITE_API_URL=https://your-render-api.onrender.com
+VITE_SHORT_URL_BASE=https://your-render-api.onrender.com
 ```
 
-### Environment for Production
+The `frontend/vercel.json` file keeps client-side routes like `/dashboard` and `/analytics` working on refresh.
+
+### Backend: Render
+
+Deploy the FastAPI API as a Render Web Service.
+
+1. Connect this GitHub repo in Render.
+2. Use the root of the repo for the backend service.
+3. Render can use `render.yaml`, or configure manually:
+   - Runtime: `Python 3`
+   - Build Command: `pip install -r requirements.txt`
+   - Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+   - Health Check Path: `/health`
+4. Add environment variables:
+
 ```env
 DEBUG=False
-SECRET_KEY=<generate-strong-key>
-SHORT_URL_BASE=https://your-domain.com
-DB_HOST=<production-db-host>
+SECRET_KEY=<generate-strong-secret>
+DATABASE_URL=<postgres-connection-url>
+SHORT_URL_BASE=https://your-render-api.onrender.com
+CORS_ORIGINS=https://your-vercel-app.vercel.app
+REDIS_URL=
 ```
+
+Redis is optional for the hosted demo. If `REDIS_URL` is blank, redirects still work through PostgreSQL.
+
+### Database Options
+
+Use one of these PostgreSQL options:
+
+- Render Postgres
+- Neon
+- Supabase
+
+For a free demo, Neon or Supabase are often a good fit. Put the connection string in `DATABASE_URL`.
+
+### After Both Deploys
+
+1. Copy your Render backend URL.
+2. Put it in Vercel as `VITE_API_URL` and `VITE_SHORT_URL_BASE`.
+3. Copy your Vercel frontend URL.
+4. Put it in Render as `CORS_ORIGINS`.
+5. Redeploy both services.
 
 ## Testing
 

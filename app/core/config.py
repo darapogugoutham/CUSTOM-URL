@@ -1,7 +1,36 @@
 import os
+import json
 from dotenv import load_dotenv
 
 load_dotenv()
+
+
+def normalize_database_url(url: str) -> str:
+    if url.startswith("postgres://"):
+        return url.replace("postgres://", "postgresql://", 1)
+    return url
+
+
+def parse_cors_origins() -> list[str]:
+    raw_origins = os.getenv("CORS_ORIGINS")
+    default_origins = [
+        "http://localhost:3000",
+        "http://localhost:5173",
+        "http://127.0.0.1:3000",
+        "http://127.0.0.1:5173",
+    ]
+
+    if not raw_origins:
+        return default_origins
+
+    try:
+        parsed = json.loads(raw_origins)
+        if isinstance(parsed, list):
+            return [origin for origin in parsed if isinstance(origin, str)]
+    except json.JSONDecodeError:
+        pass
+
+    return [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
 
 
 class Settings:
@@ -18,10 +47,10 @@ class Settings:
     DB_HOST = os.getenv("DB_HOST", "localhost")
     DB_PORT = os.getenv("DB_PORT", "5433")
     DB_NAME = os.getenv("DB_NAME", "urlshortener")
-    DATABASE_URL = os.getenv(
+    DATABASE_URL = normalize_database_url(os.getenv(
         "DATABASE_URL",
         f"postgresql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
-    )
+    ))
     
     # Redis
     REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
@@ -37,12 +66,7 @@ class Settings:
     SHORT_URL_BASE = os.getenv("SHORT_URL_BASE", "http://localhost:8000")
     
     # CORS
-    CORS_ORIGINS = [
-        "http://localhost:3000",
-        "http://localhost:5173",
-        "http://127.0.0.1:3000",
-        "http://127.0.0.1:5173",
-    ]
+    CORS_ORIGINS = parse_cors_origins()
     
     # Rate Limiting
     RATE_LIMIT_REQUESTS = 100

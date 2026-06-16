@@ -10,10 +10,12 @@ from .repository import URLRepository
 import redis
 from ..core.config import settings
 
-redis_client = redis.from_url(settings.REDIS_URL)
+redis_client = redis.from_url(settings.REDIS_URL) if settings.REDIS_URL else None
 
 
 def cache_set_url(short_code: str, long_url: str) -> None:
+    if not redis_client:
+        return
     try:
         redis_client.setex(f"url:{short_code}", 86400 * 7, long_url)
     except redis.RedisError:
@@ -21,7 +23,7 @@ def cache_set_url(short_code: str, long_url: str) -> None:
 
 
 def cache_delete_url(short_code: Optional[str]) -> None:
-    if not short_code:
+    if not short_code or not redis_client:
         return
     try:
         redis_client.delete(f"url:{short_code}")
@@ -80,6 +82,8 @@ def create_short_url(
 
 def get_redirect_url(short_code: str, password: Optional[str] = None) -> Optional[str]:
     """Get the redirect URL from short code (with caching)"""
+    if not redis_client:
+        return None
     
     # Try Redis first
     try:
